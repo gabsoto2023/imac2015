@@ -30,7 +30,7 @@ se envía como vídeo comprimido por la red, igual que hacen Luna Display o Duet
 ## Compilar (en el Mac mini)
 
 ```bash
-cd iMacMonitor
+cd imac2015
 ```
 
 ```bash
@@ -184,7 +184,7 @@ Mac mini M4                                           iMac 2015
 ## Estructura
 
 ```
-iMacMonitor/
+imac2015/
 ├── build.sh                      compila, firma y empaqueta las dos apps
 ├── Resources/                    Info.plist de cada app
 └── Sources/
