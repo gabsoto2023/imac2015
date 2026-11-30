@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleExecutable</key>
+	<string>MonitorReceptor</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.imacmonitor.receptor</string>
+	<key>CFBundleName</key>
+	<string>Monitor Receptor</string>
+	<key>CFBundleDisplayName</key>
+	<string>Monitor Receptor</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>El Receptor espera en la red local la imagen que envía el Mac mini.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_imacmonitor._tcp</string>
+	</array>
+</dict>
+</plist>
