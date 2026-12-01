@@ -18,8 +18,9 @@ se envía como vídeo comprimido por la red, igual que hacen Luna Display o Duet
 
 - **Mac mini M4** con macOS 14 Sonoma o posterior y las *Command Line Tools* (`xcode-select --install`)
   o Xcode, solo para compilar.
-- **iMac finales de 2015** con macOS 12 Monterey o posterior. Incluye macOS 13 a **26 Tahoe instalados
-  con OpenCore Legacy Patcher** (ver [iMac con Tahoe y OCLP](#imac-con-macos-tahoe-26-y-opencore-legacy-patcher)).
+- **iMac finales de 2015** con macOS 14 Sonoma o posterior, instalado con **OpenCore Legacy Patcher**
+  (por ejemplo **26 Tahoe**). Las herramientas de compilación actuales del Mac mini ya no permiten generar
+  la versión Intel para macOS 12–13 (ver [iMac con Tahoe y OCLP](#imac-con-macos-tahoe-26-y-opencore-legacy-patcher)).
 - Una conexión entre los dos, de mejor a peor:
   1. **Cable Thunderbolt** (puente Thunderbolt): cable Thunderbolt 4 en el mini + adaptador
      Apple *Thunderbolt 3 (USB-C) a Thunderbolt 2* + cable Thunderbolt 2 al iMac. Unos 10 Gb/s y la menor
@@ -40,7 +41,7 @@ cd imac2015
 Genera en `build/`:
 
 - `Monitor Emisor.app`: cópiala a `/Aplicaciones` del Mac mini.
-- `Monitor Receptor.zip`: la app del iMac (binario universal Intel + Apple Silicon, macOS 12+).
+- `Monitor Receptor.zip`: la app del iMac (binario universal Intel + Apple Silicon, macOS 14+).
   Pásala al iMac por AirDrop, un USB o una carpeta compartida y descomprímela en `/Aplicaciones`.
 
 Las apps llevan una firma local (ad-hoc). En macOS 15 o posterior (también Tahoe en el iMac),
@@ -100,7 +101,7 @@ Emisor crea la pantalla virtual y el iMac pasa a ser su único monitor. Además:
 ## iMac con macOS Tahoe 26 y OpenCore Legacy Patcher
 
 Apple no admite Tahoe en el iMac de 2015; con OpenCore Legacy Patcher (OCLP) se instala igualmente y el
-Receptor funciona en él (está compilado para macOS 12 o posterior y tiene versión Intel nativa). Tenlo en
+Receptor funciona en él (está compilado para macOS 14 o posterior y tiene versión Intel nativa). Tenlo en
 cuenta:
 
 1. **Parches de raíz de OCLP aplicados.** El Receptor muestra el vídeo con Metal y decodificación por

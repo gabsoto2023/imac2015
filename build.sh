@@ -2,7 +2,7 @@
 # Compila las dos apps. Ejecutar en el Mac mini M4 (necesita las Command Line Tools o Xcode):
 #
 #   ./build.sh            → build/Monitor Emisor.app   (Apple Silicon, macOS 14+)
-#                           build/Monitor Receptor.app (Intel + Apple Silicon, macOS 12+)
+#                           build/Monitor Receptor.app (Intel + Apple Silicon, macOS 14+)
 #                           build/Monitor Receptor.zip (para copiarlo al iMac)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -24,11 +24,14 @@ xcrun swiftc "${FLAGS[@]}" -target arm64-apple-macos14.0 \
     -o "$SENDER/Contents/MacOS/MonitorEmisor"
 cp Resources/Sender-Info.plist "$SENDER/Contents/Info.plist"
 
-echo "▸ Compilando Monitor Receptor (x86_64 + arm64, macOS 12+)…"
+echo "▸ Compilando Monitor Receptor (x86_64 + arm64, macOS 14+)…"
+# Mínimo macOS 14: las Command Line Tools recientes ya no traen para Intel las bibliotecas de
+# compatibilidad de Swift (libswiftCompatibility56/Packs) que exigen los destinos anteriores.
+# -runtime-compatibility-version none evita además que se intenten enlazar.
 RECEIVER="$BUILD/Monitor Receptor.app"
 mkdir -p "$RECEIVER/Contents/MacOS"
 for ARCH in x86_64 arm64; do
-    xcrun swiftc "${FLAGS[@]}" -target "$ARCH-apple-macos12.0" \
+    xcrun swiftc "${FLAGS[@]}" -target "$ARCH-apple-macos14.0" -runtime-compatibility-version none \
         Sources/Shared/*.swift Sources/Receiver/*.swift \
         -framework AVFoundation -framework VideoToolbox \
         -o "$BUILD/tmp/MonitorReceptor-$ARCH"
