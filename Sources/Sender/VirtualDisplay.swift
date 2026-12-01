@@ -40,7 +40,7 @@ final class VirtualDisplay {
                                               refreshRate: refreshRate))
         }
         settings.modes = modes
-        guard display.applySettings(settings) else { return nil }
+        guard display.apply(settings) else { return nil }
         self.display = display
 
         selectBestMode(pixelWidth: pixelWidth, pointWidth: pointWidth, refreshRate: refreshRate)
